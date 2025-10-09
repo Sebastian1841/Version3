@@ -1,22 +1,22 @@
 <template>
-  <div class="overflow-x-auto p-4 border rounded bg-white shadow">
+  <div class="overflow-x-auto p-4 border rounded bg-white dark:bg-gray-800 dark:border-gray-700 shadow transition-colors duration-300">
     <!-- Search Input -->
     <input
       type="text"
       v-model="search"
       placeholder="Buscar..."
-      class="border rounded p-2 mb-4 w-full"
+      class="border dark:border-gray-600 rounded p-2 mb-4 w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-300 transition-colors duration-300"
     />
 
     <!-- Tabla con scroll vertical limitado -->
     <div class="max-h-[400px] overflow-y-auto">
-      <table class="min-w-full border border-gray-300">
-        <thead class="bg-gray-100 sticky top-0 z-10">
+      <table class="min-w-full border border-gray-300 dark:border-gray-700 transition-colors duration-300">
+        <thead class="bg-gray-100 dark:bg-gray-700 sticky top-0 z-10 text-gray-900 dark:text-gray-100">
           <tr>
             <th
               v-for="col in localColumns"
               :key="col"
-              class="text-left py-2 px-4 border-b cursor-pointer"
+              class="text-left py-2 px-4 border-b border-gray-300 dark:border-gray-600 cursor-pointer"
               @click="sortBy(col)"
             >
               <span>{{ col }}</span>
@@ -30,18 +30,21 @@
           <tr
             v-for="(row, idx) in sortedData"
             :key="idx"
-            class="hover:bg-gray-50"
+            class="hover:bg-gray-50 dark:hover:bg-gray-700"
           >
             <td
               v-for="col in localColumns"
               :key="col + idx"
-              class="py-2 px-4 border-b"
+              class="py-2 px-4 border-b border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100"
             >
               {{ row[col] }}
             </td>
           </tr>
           <tr v-if="sortedData.length === 0">
-            <td :colspan="localColumns.length" class="text-center py-4 text-gray-500">
+            <td
+              :colspan="localColumns.length"
+              class="text-center py-4 text-gray-500 dark:text-gray-400"
+            >
               No hay datos
             </td>
           </tr>
@@ -50,6 +53,7 @@
     </div>
   </div>
 </template>
+
 
 <script>
 export default {
@@ -125,7 +129,5 @@ export default {
 
 <style scoped>
 /* encabezado sticky */
-thead th {
-  background: #f3f4f6; /* Tailwind gray-100 */
-}
+
 </style>
