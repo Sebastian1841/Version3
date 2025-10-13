@@ -9,7 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@iconify/vue": "^5.0.0",
     "@tailwindcss/forms": "^0.5.10",
+    "apexcharts": "^5.3.5",
     "chart.js": "^3.9.1",
     "lucide-vue-next": "^0.260.0",
     "pinia": "^3.0.2",
@@ -18,7 +20,7 @@
     "vue-chartjs": "^4.1.1",
     "vue-router": "^4.5.1",
     "vuedraggable": "^4.1.0"
-  },  
+  },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.2",
     "autoprefixer": "^10.4.21",

@@ -1,22 +1,22 @@
 <template>
-  <div class="overflow-x-auto p-4 border rounded bg-white dark:bg-gray-800 dark:border-gray-700 shadow transition-colors duration-300">
+  <div class="overflow-x-auto p-4 border rounded-xl bg-white dark:bg-gray-800 dark:border-gray-700 shadow transition-colors duration-300 max-w-[7000px] lg:max-w-4xl mx-auto">
     <!-- Search Input -->
     <input
       type="text"
       v-model="search"
       placeholder="Buscar..."
-      class="border dark:border-gray-600 rounded p-2 mb-4 w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-300 transition-colors duration-300"
+      class="border dark:border-gray-600 rounded-lg text-sm p-2 mb-4 w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-300 transition-colors duration-300"
     />
 
     <!-- Tabla con scroll vertical limitado -->
-    <div class="max-h-[400px] overflow-y-auto">
-      <table class="min-w-full border border-gray-300 dark:border-gray-700 transition-colors duration-300">
-        <thead class="bg-gray-100 dark:bg-gray-700 sticky top-0 z-10 text-gray-900 dark:text-gray-100">
+    <div class="max-h-[400px] overflow-y-auto max-w-[10000px] overflow-x-auto rounded-lg">
+      <table class="w-full table-auto border border-gray-300 dark:border-gray-700 text-sm transition-colors duration-300">
+        <thead class="bg-[#102372] dark:bg-[#102372] sticky top-0 z-10 text-gray-100">
           <tr>
             <th
               v-for="col in localColumns"
               :key="col"
-              class="text-left py-2 px-4 border-b border-gray-300 dark:border-gray-600 cursor-pointer"
+              class="text-left font-semibold py-2 px-3 border-b border-gray-300 dark:border-gray-600 cursor-pointer hover:bg-[#ff6600] dark:hover:bg-[#ff6600] transition-colors duration-200"
               @click="sortBy(col)"
             >
               <span>{{ col }}</span>
@@ -30,12 +30,12 @@
           <tr
             v-for="(row, idx) in sortedData"
             :key="idx"
-            class="hover:bg-gray-50 dark:hover:bg-gray-700"
+            class="hover:bg-gray-50 dark:hover:bg-gray-700 border-b dark:border-gray-600"
           >
             <td
               v-for="col in localColumns"
               :key="col + idx"
-              class="py-2 px-4 border-b border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100"
+              class="py-1 px-3 text-gray-800 dark:text-gray-100"
             >
               {{ row[col] }}
             </td>
