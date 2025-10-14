@@ -7,7 +7,7 @@
 <script>
 import { Chart, registerables } from "chart.js";
 import { nextTick, watch, ref } from "vue";
-import { isDarkMode } from '../theme'; // ⚡ importa el estado global de dark mode
+import { isDarkMode } from '../theme'; // ⚡ estado global dark mode
 
 Chart.register(...registerables);
 
@@ -59,11 +59,9 @@ export default {
         return parseFloat((Math.max(...arr) - minOdo).toFixed(1));
       });
 
-      // Si ya existe gráfico, actualizamos solo los datos y colores
-      if (chart) {
-        chart.data.labels = sortedKeys;
-        chart.data.datasets[0].data = values;
-
+      // Función para actualizar colores según dark mode
+      const updateColors = () => {
+        if (!chart) return;
         const textColor = isDarkMode.value ? '#fff' : '#000';
         const gridColor = isDarkMode.value ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)';
 
@@ -71,7 +69,14 @@ export default {
         chart.options.scales.y.ticks.color = textColor;
         chart.options.scales.x.grid.color = gridColor;
         chart.options.scales.y.grid.color = gridColor;
+        chart.update();
+      };
 
+      // Si ya existe gráfico, actualizamos datos
+      if (chart) {
+        chart.data.labels = sortedKeys;
+        chart.data.datasets[0].data = values;
+        updateColors();
         chart.update();
         return;
       }
@@ -115,6 +120,8 @@ export default {
           }
         }
       });
+
+      updateColors();
     };
 
     // Montar gráfico al inicializar
@@ -123,15 +130,20 @@ export default {
     // Redibujar si cambian los datos
     watch(() => props.data, () => nextTick(() => renderChart()), { deep: true });
 
-    // ⚡ Watch para dark mode
+    // Watch para dark mode
     watch(isDarkMode, () => {
-      if (chart) renderChart(); // actualizar colores sin destruir
+      if (chart) {
+        chart.options.scales.x.ticks.color = isDarkMode.value ? '#fff' : '#000';
+        chart.options.scales.y.ticks.color = isDarkMode.value ? '#fff' : '#000';
+        chart.options.scales.x.grid.color = isDarkMode.value ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)';
+        chart.options.scales.y.grid.color = isDarkMode.value ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)';
+        chart.update();
+      }
     });
 
     return { chartCanvas };
   }
 };
 </script>
-
 
 <style scoped></style>
